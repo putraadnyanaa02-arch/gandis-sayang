@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Gandis, from Omang ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <header class="topbar">
+    <span>For Gandis ♡</span>
+    <button id="musicBtn" onclick="toggleMusic()">♫ Music</button>
+  </header>
+
+  <main>
+    <section class="screen active" id="s1">
+      <div class="hero">
+        <div class="eyebrow">A little something from Omang</div>
+        <div class="heart">♥</div>
+        <h1>Hi, Gandis.</h1>
+        <p>Omang punya sesuatu yang mau disampaikan ke kamu...</p>
+        <button class="primary" onclick="go(2)">Klik untuk mulai ❤️</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="split">
+        <div class="text">
+          <div class="step">01</div>
+          <h2>Semua berawal dari jokes-jokes romantis di Nourish.</h2>
+          <p>Awalnya cuma becanda, saling lempar jokes, saling godain, bahkan kadang sengaja bikin satu sama lain salting.</p>
+          <p>Tapi siapa sangka... dari jokes-jokes itu, malah jadi nyaman.</p>
+          <p class="script">“Yang awalnya cuma bercanda, lama-lama kok jadi terasa nyata ya?”</p>
+        </div>
+        <img class="main-photo" src="gandis-omang.jpeg" alt="Gandis dan Omang">
+      </div>
+      <button class="primary" onclick="go(3)">Lanjut →</button>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="split reverse">
+        <div class="text">
+          <div class="step">02</div>
+          <h2>Di Nourish, kita jadi punya cerita sendiri.</h2>
+          <p>Kita bisa jadi diri sendiri, ketawa bareng, bercanda bareng, dan tanpa sadar... Omang mulai nyaman setiap ada kamu.</p>
+          <p>Entah itu obrolan kecil, jokes receh, atau cuma momen singkat. Kehadiran kamu ternyata jadi sesuatu yang Omang tunggu.</p>
+          <p class="script">Ternyata nyaman itu bisa datang dari hal-hal sederhana.</p>
+        </div>
+        <div class="photo-stack">
+          <img src="gandis-omang.jpeg" alt="Gandis dan Omang">
+          <div class="tape">♡ OUR LITTLE STORY ♡</div>
+        </div>
+      </div>
+      <button class="primary" onclick="go(4)">Terus ada MBG... 🍝</button>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="text center">
+        <div class="step">03</div>
+        <h2>Masakan Buatan Gandis.</h2>
+        <h3>alias MBG ❤️</h3>
+        <p>Dan jujur, MBG bukan cuma bikin Omang kenyang.</p>
+        <p>Di balik makanan yang kamu buat, Omang merasa ada perhatian. Ada rasa peduli. Ada perasaan “oh... ternyata ada yang mikirin aku juga.”</p>
+        <p class="script">“Bukan cuma enak di lidah, tapi bikin nyaman di hati.”</p>
+      </div>
+
+      <div class="food-grid">
+        <figure><img src="mbg-1.jpeg" alt="MBG pasta"><figcaption>MBG #01 🍝</figcaption></figure>
+        <figure><img src="mbg-2.jpeg" alt="MBG nasi"><figcaption>MBG #02 🍱</figcaption></figure>
+        <figure><img src="mbg-3.jpeg" alt="MBG sandwich"><figcaption>MBG #03 🥪</figcaption></figure>
+      </div>
+
+      <button class="primary" onclick="go(5)">Ada yang mau Omang bilang... →</button>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="paper">
+        <div class="step">04</div>
+        <div class="heart small">♥</div>
+        <h2>Gandis, mungkin kamu nggak sadar...</h2>
+        <p>Jokes-jokes romantis kita di Nourish, obrolan kita, dan perhatian kecil yang kamu kasih lewat MBG...</p>
+        <p>semuanya bikin Omang sadar kalau rasa nyaman ini ternyata lebih dari sekadar bercanda.</p>
+        <p class="script">Dari jokes... menjadi rasa.<br>Dari nyaman... menjadi sayang.</p>
+        <p>Dan kali ini, Omang nggak mau bercanda.</p>
+        <button class="primary" onclick="go(6)">Pertanyaannya... ❤️</button>
+      </div>
+    </section>
+
+    <section class="screen question" id="s6">
+      <div class="question-card">
+        <div class="heart pulse">♥</div>
+        <div class="eyebrow">Gandis...</div>
+        <h1>Will you be<br>my girlfriend?</h1>
+        <p>From Omang, yang awalnya cuma bercanda, tapi sekarang benar-benar serius. ❤️</p>
+        <div class="actions">
+          <button class="yes" onclick="yes()">YES ❤️</button>
+          <button class="no" id="noBtn" onmouseenter="escapeNo()" onclick="escapeNo()">NO</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s7">
+      <div class="celebrate">
+        <div class="big">YAYYYY! 🥹❤️</div>
+        <div class="heart pulse">♥</div>
+        <h1>It's a YES!</h1>
+        <p>Makasih sudah bilang YES, Gandis.</p>
+        <p>Semoga jokes-jokes romantis kita di Nourish bukan cuma jadi cerita lucu, tapi jadi awal dari sesuatu yang lebih indah.</p>
+        <p class="script">“From Nourish jokes to something real.”</p>
+        <img src="gandis-omang.jpeg" alt="Gandis dan Omang" class="ending-photo">
+        <div class="signature">— Omang</div>
+        <button class="primary" onclick="go(1)">Baca lagi ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Dibuat dengan penuh rasa oleh Omang untuk Gandis ♡</footer>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

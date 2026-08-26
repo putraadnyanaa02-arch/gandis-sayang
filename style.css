@@ -1,0 +1,172 @@
+*{box-sizing:border-box}
+:root{--cream:#fff8f3;--paper:#fffdfb;--ink:#4a292d;--muted:#876b6e;--pink:#df6977;--rose:#a83f50;--line:#ecd5d3}
+html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 15% 15%,#ffe8e5 0 12%,transparent 30%),radial-gradient(circle at 90% 85%,#f9dfe1 0 10%,transparent 30%),var(--cream);overflow:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.topbar{position:fixed;top:0;left:0;right:0;height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;z-index:10;background:rgba(255,248,243,.76);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,63,80,.08);font-family:"Playfair Display",serif}
+.topbar button{border:1px solid #e9c7c8;background:#fff7f4;color:var(--rose);border-radius:999px;padding:8px 14px;cursor:pointer}
+main{height:100vh;position:relative;z-index:2}
+.screen{display:none;height:100vh;min-height:600px;padding:82px 22px 58px;place-items:center;text-align:center;animation:fade .65s ease}
+.screen.active{display:grid}
+.hero,.paper,.question-card,.celebrate,.split{width:min(920px,94vw)}
+.hero{padding:55px 35px}
+.eyebrow,.step{letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--rose)}
+.heart{font-size:78px;color:var(--pink);line-height:1;margin:24px 0;text-shadow:0 15px 35px #d85e7130}
+.heart.small{font-size:42px;margin:5px}
+h1,h2,h3{font-family:"Playfair Display",serif}
+h1{font-size:clamp(48px,9vw,86px);line-height:1;margin:12px 0 20px}
+h2{font-size:clamp(32px,5vw,56px);line-height:1.08;margin:14px 0 22px}
+h3{font-size:30px;color:var(--rose);margin:0 0 20px}
+p{max-width:620px;margin:12px auto;color:var(--muted);line-height:1.8;font-size:16px}
+.script{font-family:"Playfair Display",serif;font-style:italic;color:var(--rose);font-size:20px}
+button.primary,.yes{border:0;border-radius:999px;background:var(--ink);color:white;padding:15px 25px;font:700 14px "DM Sans";cursor:pointer;margin-top:22px;box-shadow:0 10px 25px #6a33351c;transition:.2s}
+button.primary:hover,.yes:hover{transform:translateY(-3px);background:var(--rose)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;text-align:left;background:#ffffffb8;padding:30px;border:1px solid #fff;border-radius:30px;box-shadow:0 20px 70px #6c3b4014}
+.split.reverse{grid-template-columns:1fr 1fr}
+.split .text{padding:10px}
+.main-photo,.photo-stack img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 18px 45px #5d30331c}
+.photo-stack{position:relative}
+.tape{position:absolute;bottom:15px;left:50%;transform:translateX(-50%) rotate(-3deg);background:#ffe2a9;padding:9px 15px;font-size:10px;letter-spacing:.12em}
+.center{max-width:700px}
+.food-grid{width:min(950px,94vw);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.food-grid figure{margin:0;background:#fff;padding:10px 10px 15px;border-radius:12px;box-shadow:0 15px 35px #6c3b4015;transform:rotate(-1deg)}
+.food-grid figure:nth-child(2){transform:rotate(2deg)}
+.food-grid figure:nth-child(3){transform:rotate(-2deg)}
+.food-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px}
+figcaption{font-family:"Playfair Display",serif;margin-top:10px;color:var(--rose)}
+.paper{background:var(--paper);padding:55px 35px;border-radius:8px;box-shadow:0 25px 80px #6c3b4020;position:relative}
+.paper:before{content:"";position:absolute;inset:10px;border:1px dashed #e7c8c7;pointer-events:none}
+.question-card{background:#fffdfbd9;border:1px solid #fff;padding:55px 25px;border-radius:35px;box-shadow:0 30px 90px #6c3b4022}
+.question-card h1{color:var(--rose)}
+.actions{display:flex;justify-content:center;gap:15px;min-height:70px;align-items:center}
+.yes{background:var(--pink);font-size:15px}
+.no{border:1px solid #e4caca;border-radius:999px;background:#fff;color:#765d60;padding:14px 24px;font-weight:700;cursor:pointer}
+.celebrate{padding:30px}
+.celebrate .big{font:700 18px "DM Sans";color:var(--rose);letter-spacing:.08em}
+.ending-photo{width:min(340px,85vw);aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin:18px auto;box-shadow:0 20px 55px #6c3b4025}
+.signature{font:italic 22px "Playfair Display";color:var(--rose)}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px;font-size:11px;color:#9c797b;z-index:9;background:rgba(255,248,243,.7);backdrop-filter:blur(10px)}
+.float-heart{position:fixed;bottom:-30px;animation:up linear forwards;color:#df6977aa}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.pulse{animation:pulse 1.5s infinite}
+@media(max-width:700px){
+  .screen{padding-top:72px}
+  .split,.split.reverse{grid-template-columns:1fr;padding:20px;gap:15px;max-height:78vh;overflow:auto}
+  .split .main-photo{aspect-ratio:4/3}
+  .food-grid{grid-template-columns:1fr 1fr;max-height:42vh;overflow:auto}
+  .food-grid figure:last-child{grid-column:1/-1;width:55%;justify-self:center}
+  .paper{max-height:76vh;overflow:auto;padding:38px 22px}
+  .question-card{padding:40px 20px}
+  h1{font-size:48px}
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE FIX
+   Content/design intentionally unchanged.
+   These rules only adapt sizing/positioning for phones.
+   ========================================================= */
+@media (max-width: 768px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 0 !important;
+  }
+
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container, .content, .section, .wrapper, .page, main {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Prevent fixed desktop widths from pushing content off-screen */
+  [style*="width:"], [style*="width:"] {
+    max-width: 100%;
+  }
+
+  /* Keep buttons visible and tappable */
+  button, .button, a.btn, a.button {
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+  }
+
+  /* Common desktop positioning that can hide elements on small screens */
+  .hero, .section, .content, .card, .photo, .gallery {
+    box-sizing: border-box;
+  }
+
+  /* Stack common horizontal layouts on narrow screens */
+  .row, .flex-row, .two-column, .columns {
+    flex-wrap: wrap;
+  }
+
+  /* Avoid text/images overflowing their sections */
+  p, h1, h2, h3, h4, h5, h6, span {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+
+  button, .button, a.btn, a.button {
+    min-height: 44px;
+  }
+}
+
+
+/* MBG MOBILE BUTTON FIX
+   Keeps all content unchanged and ensures the next-page button
+   stays above the photo cards and receives touch input. */
+@media (max-width: 700px) {
+  #s4 {
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #s4 .text {
+    flex: 0 0 auto;
+  }
+
+  #s4 .food-grid {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: min(92vw, 500px);
+    max-height: 38vh;
+    overflow: visible;
+    margin: 10px auto 0;
+  }
+
+  #s4 .food-grid figure {
+    position: relative;
+    z-index: 1;
+  }
+
+  #s4 > button.primary {
+    position: relative;
+    z-index: 50;
+    flex: 0 0 auto;
+    margin: 18px auto 20px;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+}
